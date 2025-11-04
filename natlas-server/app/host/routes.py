@@ -64,9 +64,10 @@ def host_history(ip):
     )
     prev_url = url_for("host.host_history", ip=ip, p=page - 1) if page > 1 else None
 
-    # TODO Hardcoding the version here is bad. Revisit this.
+    version = determine_data_version(context)
+    template_str = f"host/versions/{version}/history.html"
     return render_template(
-        "host/versions/0.6.5/history.html",
+        template_str,
         ip=ip,
         info=info,
         page=page,

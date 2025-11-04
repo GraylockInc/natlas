@@ -5,7 +5,7 @@
 version: "3.7"
 services:
   elastic:
-    image: docker.elastic.co/elasticsearch/elasticsearch:7.6.2
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.18
     container_name: elastic
     environment:
       - node.name=elastic
@@ -25,7 +25,7 @@ services:
       - backend
 
   mysql:
-    image: mysql:8.0.21
+    image: mysql:8.0.36
     command: --default-authentication-plugin=mysql_native_password
     environment:
       - MYSQL_ROOT_PASSWORD=natlas-dev-password-do-not-use
@@ -34,7 +34,7 @@ services:
       - backend
 
   zipkin-server:
-    image: openzipkin/zipkin-slim:2.21.6
+    image: openzipkin/zipkin-slim:2.24.3
     ports:
       - 9411:9411
     networks:
@@ -49,7 +49,7 @@ services:
       - backend
 
   webpack-server:
-    image: node:14-stretch
+    image: node:18-bullseye
     command: /bin/bash -c '/usr/local/bin/yarn install && /usr/local/bin/yarn run webpack --mode development --watch'
     networks:
       - backend
